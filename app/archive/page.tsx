@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 
 type ArchivePhoto = {
@@ -21,7 +21,7 @@ type GrammarResult = {
   qualities: Quality[]
 }
 
-export default function ArchivePage() {
+function ArchiveContent() {
   const searchParams = useSearchParams()
   const sessionId = searchParams.get('session')
 
@@ -162,5 +162,13 @@ export default function ArchivePage() {
         </div>
       </div>
     </div>
+  )
+}
+
+export default function ArchivePage() {
+  return (
+    <Suspense fallback={<div style={{background:'#0f0f0f', minHeight:'100vh', display:'flex', alignItems:'center', justifyContent:'center', color:'#666', fontFamily:'monospace'}}>loading...</div>}>
+      <ArchiveContent />
+    </Suspense>
   )
 }

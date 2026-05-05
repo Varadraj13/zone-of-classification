@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 
 type AnswerPhoto = {
@@ -9,7 +9,7 @@ type AnswerPhoto = {
   answer: string
 }
 
-export default function AnswersPage() {
+function AnswersContent() {
   const searchParams = useSearchParams()
   const sessionId = searchParams.get('session')
   const router = useRouter()
@@ -113,5 +113,13 @@ export default function AnswersPage() {
         NEXT
       </button>
     </div>
+  )
+}
+
+export default function AnswersPage() {
+  return (
+    <Suspense fallback={<div style={{background:'#0f0f0f', minHeight:'100vh', display:'flex', alignItems:'center', justifyContent:'center', color:'#666', fontFamily:'monospace'}}>loading...</div>}>
+      <AnswersContent />
+    </Suspense>
   )
 }

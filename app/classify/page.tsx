@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useEffect, useCallback } from 'react'
+import { useState, useRef, useEffect, useCallback, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 
 type PhotoEntry = {
@@ -11,7 +11,7 @@ type PhotoEntry = {
   error: string | null
 }
 
-export default function ClassifyPage() {
+function ClassifyContent() {
   const searchParams = useSearchParams()
   const sessionId = searchParams.get('session')
   const router = useRouter()
@@ -224,5 +224,13 @@ export default function ClassifyPage() {
         </button>
       )}
     </div>
+  )
+}
+
+export default function ClassifyPage() {
+  return (
+    <Suspense fallback={<div style={{background:'#0f0f0f', minHeight:'100vh', display:'flex', alignItems:'center', justifyContent:'center', color:'#666', fontFamily:'monospace'}}>loading...</div>}>
+      <ClassifyContent />
+    </Suspense>
   )
 }
