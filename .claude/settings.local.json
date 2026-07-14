@@ -5,7 +5,9 @@
       "Bash(npx jest:*)",
       "Bash(npm install:*)",
       "Bash(npm ls:*)",
-      "Bash(npx npm install:*)"
+      "Bash(npx npm install:*)",
+      "Bash(gh repo *)",
+      "Bash(command -v gh)"
     ]
   }
 }
